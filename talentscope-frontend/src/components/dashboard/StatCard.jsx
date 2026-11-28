@@ -6,34 +6,59 @@ export default function StatCard({
   tone = "indigo",
 }) {
   const tones = {
-    indigo: "bg-indigo-50 text-indigo-600",
-    emerald: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
-    sky: "bg-sky-50 text-sky-600",
+    indigo: {
+      gradient: "from-indigo-600 to-violet-700",
+      shadow: "shadow-indigo-900/10",
+      icon: "text-indigo-100",
+    },
+    emerald: {
+      gradient: "from-emerald-600 to-teal-700",
+      shadow: "shadow-emerald-900/10",
+      icon: "text-emerald-100",
+    },
+    sky: {
+      gradient: "from-sky-500 to-blue-700",
+      shadow: "shadow-blue-900/10",
+      icon: "text-sky-100",
+    },
+    amber: {
+      gradient: "from-amber-500 to-orange-600",
+      shadow: "shadow-orange-900/10",
+      icon: "text-amber-100",
+    },
   };
 
+  const style = tones[tone] || tones.indigo;
+
   return (
-    <article className="min-h-36 w-full rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_-20px_rgba(15,23,42,0.22)]">
-      <div className="flex h-full min-w-0 items-start justify-between gap-4">
+    <article
+      className={`relative min-h-36 overflow-hidden rounded-2xl bg-gradient-to-br ${style.gradient} p-5 text-white shadow-lg ${style.shadow}`}
+    >
+      <div className="relative z-10 flex h-full items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-slate-500">{title}</p>
-          <p className="mt-3 text-3xl font-semibold leading-none tracking-tight text-slate-950">
-            {value}
-          </p>
+          <p className="text-sm font-medium text-white/85">{title}</p>
+
+          <p className="mt-2 text-4xl font-bold tracking-tight">{value}</p>
+
           {description && (
-            <p className="mt-2 text-xs leading-5 text-slate-400">
-              {description}
-            </p>
+            <p className="mt-2 text-xs text-white/80">{description}</p>
           )}
         </div>
+
         {Icon && (
-          <div
-            className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tones[tone]}`}
-          >
-            <Icon size={20} strokeWidth={1.8} />
+          <div className="shrink-0 rounded-xl bg-white/15 p-3">
+            <Icon size={25} strokeWidth={1.9} />
           </div>
         )}
       </div>
+
+      {Icon && (
+        <Icon
+          size={100}
+          strokeWidth={2}
+          className="absolute -bottom-7 -right-5 text-white/10"
+        />
+      )}
     </article>
   );
 }
