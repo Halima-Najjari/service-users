@@ -63,6 +63,9 @@ public class EvaluationService {
 
         return evaluationRepository.save(evaluation);
     }
+    public List<Evaluation> getAllEvaluations() {
+    return evaluationRepository.findAll();
+}
 
     public List<Evaluation> getEvaluationsForEncadrant(User encadrant) {
         // Un encadrant ne voit que les évaluations de ses stagiaires assignés

@@ -28,12 +28,22 @@ public class Evaluation {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "stagiaire_id", nullable = false)
-    @JsonIgnoreProperties({"stagiaires", "encadrant"})
+    @JsonIgnoreProperties({
+        "stagiaires",
+        "encadrant",
+        "hibernateLazyInitializer",
+        "handler"
+    })
     private User stagiaire;
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "encadrant_id", nullable = false)
-    @JsonIgnoreProperties({"stagiaires", "encadrant"})
+    @JsonIgnoreProperties({
+    "stagiaires",
+    "encadrant",
+    "hibernateLazyInitializer",
+    "handler"
+})
     private User encadrant;
     
     @Column(name = "ai_score")
